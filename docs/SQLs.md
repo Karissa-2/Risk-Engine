@@ -9,6 +9,8 @@
 | BOOLEAN | True or false | TRUE |
 | DATE | Calendar date | '2026-11-16' |
 | TIMESTAMP	| Date and time | '2026-11-16 14:30:00' |
+| NUMERIC(10,2) | Exact decimal numbers | 99.99|
+| UUID | Unique identifiers | UUID value |
 
 ## 
 
