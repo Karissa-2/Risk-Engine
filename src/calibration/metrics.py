@@ -110,6 +110,18 @@ def reliability_grid(panels, title=""):
     fig.tight_layout()
     plt.show()
 
+#Shows the before and after calibration curves
+def before_after_panels(models, X, y_true):
+    """Build panels for reliability_grid: one panel per class, one curve per model."""
+    y_true = np.asarray(y_true)
+    panels = {}
+    for label, model in models.items():
+        P = model.predict_proba(X)
+        for i, cls in enumerate(model.classes_):
+            y_binary = (y_true == cls).astype(int)   # 1 if this sample is this class
+            panels.setdefault(f"Class: {cls}", {})[label] = (y_binary, P[:, i])
+    return panels
+
 #Combines all the functions above to create one full report for the model.
 #Call this function in the jupyter notebook to get the calibration report for the model.
 def calibration_report(name, model, X, y_true, bins=10, plot=True):
