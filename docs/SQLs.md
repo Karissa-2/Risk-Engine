@@ -21,8 +21,82 @@ Session: establishes all conversations with the database and represents a “hol
 Engine: a factory that can create new database connections for us and holds onto connection in a Connection Pool for fast reuse.
     from sqlalchemyy import create_engine
     engine = create_engine()
+## ORM example
+    from sqlalchemy import Integer, String
+    from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+    class Base(DeclarativeBase):
+        pass
 
+    class Student(Base):
+        __tablename__ = "students"
 
+        id: Mapped[int] = mapped_column(
+            Integer, primary_key=True
+        )
+    name: Mapped[str] = mapped_column(String(50))
 
+Student represents a database table.
+__tablename__ specifies the table name.
+mapped_column() defines a database column.
+primary_key=True identifies the primary key.
     
+## Database Operations
+    from sqlalchemy.orm import Session
+    def save_student(db: Session, name: str):
+        student = Student(name=name)
+
+        db.add(student)
+        db.commit()
+        db.refresh(student)
+
+        return student
+There are three important operations:
+- db.add(student) — Adds the object to the session so it can be inserted.
+- db.commit() — Commits the transaction, making the database changes persistent.
+- db.refresh(student) — Reloads the object's attributes from the database.
+
+## Querying
+select() function to query database tables
+    from sqlalchemy import select
+    def get_students(db: Session):
+        statement = select(Student)
+        students = db.scalars(statement).all()
+
+        return students
+
+Equivalent to SELECT * FROM students; in SQL
+|||
+|-|-|
+| select() | Constructs the query |
+| db.scalars() | Executes the query and provides scalar results |
+| .all() | Retrieves all matching result |
+
+### Filtering
+To filter records, we use .where()
+statement = select(Student).where(
+    Student.major == "Computer Science"
+)
+
+### Retrieving record(s)
+
+| Method| Purpose |
+|-|-|
+| .all() | Retrieves all matching records |
+| .first() | Retrieves the first matching record or None |
+| .one_or_none() | Retrieves exactly one record or None; raises an error if multiple match |
+| db.get(Model, id) | Retrieves a record by its primary key or returns None |
+
+db.get doesn't need db.scalars() to execute
+
+## Erorrs
+    from fastapi import HTTPException
+    raise HTTPException(
+    status_code=404,
+    detail="Alert not found"
+)
+
+### The API will return 
+    {
+        "detail": "Alert not found"
+    }
