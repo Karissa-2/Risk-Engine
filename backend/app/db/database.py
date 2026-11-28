@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.orm import sessionmaker
 
 load_dotenv()
 
@@ -14,7 +14,7 @@ engine = create_engine(DATABASE_URL,
                        pool_pre_ping=True)
 
 # Create a session factory
-Session = sessionmaker( bind=engine, autoflush=False)
+Session = sessionmaker(bind=engine, autoflush=False)
 
 # Test the database connection
 try:
@@ -22,7 +22,3 @@ try:
         print("Database connection successful!")
 except Exception as e:
     print(f"Database connection failed: {e}")
-
-# Base class for declarative models
-class Base(DeclarativeBase):
-    pass
