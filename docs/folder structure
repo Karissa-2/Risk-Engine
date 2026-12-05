@@ -1,4 +1,3 @@
-
 risk-scoring-engine/
 ├── backend/
 │   ├── app/
@@ -10,11 +9,10 @@ risk-scoring-engine/
 │   │   │       ├── outcomes.py
 │   │   │       └── drift.py
 │   │   ├── schemas/
-│   │   │   ├── event.py
-│   │   │   └── prediction.py
+│   │   │   └── events.py
 │   │   ├── repositiories/
-│   │   │   ├── predictions_repo.py
-│   │   │   └── event_repo.py
+│   │   │   ├── event_repo.py
+│   │   │   └── prediction_repo.py
 │   │   ├── services/
 │   │   │   ├── scoring_service.py
 │   │   │   ├── uncertainty_service.py
@@ -37,13 +35,29 @@ risk-scoring-engine/
 │   └── Dockerfile
 ├── data/
 │   ├── raw/
-│   └── processed/
-├── training/
-│   ├── prepare_data.py
-│   ├── train_baseline.py
-│   ├── calibrate_model.py
-│   └── evaluate.py
+│   │   └── NSL-KDD_Datasets/
+│   │       ├── index.html
+│   │       ├── KDDTest-21.arff
+│   │       ├── KDDTest-21.txt
+│   │       ├── KDDTest+.arff
+│   │       ├── KDDTest+.txt
+│   │       ├── KDDTest1.jpg
+│   │       ├── KDDTrain+_20Percent.arff
+│   │       ├── KDDTrain+_20Percent.txt
+│   │       ├── KDDTrain+.arff
+│   │       ├── KDDTrain+.txt
+│   │       ├── KDDTrain1.jpg
+│   │       └── README.md
+├── src/
+│   │   ├── data/
+│   │   │   ├── load_data.py
+│   │   │   └── preprocess.py
+│   │   └── models/
+│   │       ├── gradient_boosting.ipynb
+│   │       └── logistic_regression.ipynb
 ├── frontend/
 ├── docs/
+├── tests/
 ├── .gitignore
+├── requirements.txt
 └── README.md
