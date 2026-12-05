@@ -12,15 +12,13 @@
 | NUMERIC(10,2) | Exact decimal numbers | 99.99|
 | UUID | Unique identifiers | UUID value |
 
-## 
-
 # SQLAlchemy
-
 Session: establishes all conversations with the database and represents a “holding zone” for all the objects which you’ve loaded or associated with it during its lifespan.
 
 Engine: a factory that can create new database connections for us and holds onto connection in a Connection Pool for fast reuse.
     from sqlalchemyy import create_engine
     engine = create_engine()
+
 ## ORM example
     from sqlalchemy import Integer, String
     from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -69,8 +67,10 @@ Equivalent to SELECT * FROM students; in SQL
 |||
 |-|-|
 | select() | Constructs the query |
-| db.scalars() | Executes the query and provides scalar results |
+| db.scalars() | Executes the query and provides all matching rows but only the first column of each row |
 | .all() | Retrieves all matching result |
+| .execute() | Execute a query & returns a SQLAlchemy result object|
+| .scalar | Returns a single value (the first column of the first row)|
 
 ### Filtering
 To filter records, we use .where()
@@ -95,6 +95,11 @@ db.get doesn't need db.scalars() to execute
     status_code=404,
     detail="Alert not found"
 )
+
+# Create the PostgreSQL table from ORM model
+This tells SQLAlchemy to create any missing tables registered in Base.metadata.
+    Base.metadata.create_all(bind=engine)
+include this line with main.py
 
 ### The API will return 
     {
