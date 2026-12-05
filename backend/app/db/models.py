@@ -6,16 +6,12 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 class Base(DeclarativeBase):
     pass
 
-class Prediction(Base):
-    # Check that it should be integr & not float
-    # Figure out how to do current date for created. at
-    __tablename__ = "predictions"
+# Stores incoming network attributes specifically all the KDD features for one event.
+class Event(Base):
+    # Check that it should be integer & not float.
+    __tablename__ = "events"
 
-    prediction_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    risk_probability: Mapped[float] = mapped_column()
-    risk_level: Mapped[str] = mapped_column(String(20))
-    created_at: Mapped[str] = mapped_column(String(30))
-    # KDD features
+    event_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
     protocol_type: Mapped[str] = mapped_column(String(4))
     service: Mapped[str] = mapped_column(String(11))
     flag: Mapped[str] = mapped_column(String(6))
@@ -56,4 +52,14 @@ class Prediction(Base):
     dst_host_srv_serror_rate: Mapped[float] = mapped_column()
     dst_host_rerror_rate: Mapped[float] = mapped_column()
     dst_host_srv_rerror_rate: Mapped[float] = mapped_column()
-    
+    created_at: Mapped[datetime.datetime] = mapped_column(default=datetime.datetime.now)
+
+# Stores the results calculated by the scoring engine.
+class Prediction(Base):
+    __tablename__ = "prediction"
+
+    prediction_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
+    event_id: Mapped[int] = mapped_column(Integer, foreign_key="events.event_id", unique=True, nullable=False)
+    risk_probability: Mapped[float] = mapped_column()
+    risk_level: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime.datetime] = mapped_column(default=datetime.datetime.now)

@@ -54,6 +54,14 @@ There are three important operations:
 - db.commit() — Commits the transaction, making the database changes persistent.
 - db.refresh(student) — Reloads the object's attributes from the database.
 
+### db.flush()
+    new_student = Student(**student.model_dump())
+    db.add(new_student)
+    print(new_student.id)  # None
+    db.flush()
+    print(new_student.id)  # 15 (example generated ID)
+- db.flush() - Sends pending SQL operations to PostgreSQL without committing the transaction.
+
 ## Querying
 select() function to query database tables
     from sqlalchemy import select
@@ -79,7 +87,6 @@ statement = select(Student).where(
 )
 
 ### Retrieving record(s)
-
 | Method| Purpose |
 |-|-|
 | .all() | Retrieves all matching records |
@@ -96,12 +103,12 @@ db.get doesn't need db.scalars() to execute
     detail="Alert not found"
 )
 
-# Create the PostgreSQL table from ORM model
-This tells SQLAlchemy to create any missing tables registered in Base.metadata.
-    Base.metadata.create_all(bind=engine)
-include this line with main.py
-
 ### The API will return 
     {
         "detail": "Alert not found"
     }
+
+### Create the PostgreSQL table from ORM model
+This tells SQLAlchemy to create any missing tables registered in Base.metadata.
+    Base.metadata.create_all(bind=engine)
+include this line with main.py

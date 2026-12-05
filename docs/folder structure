@@ -12,6 +12,9 @@ risk-scoring-engine/
 │   │   ├── schemas/
 │   │   │   ├── event.py
 │   │   │   └── prediction.py
+│   │   ├── repositiories/
+│   │   │   ├── predictions_repo.py
+│   │   │   └── event_repo.py
 │   │   ├── services/
 │   │   │   ├── scoring_service.py
 │   │   │   ├── uncertainty_service.py

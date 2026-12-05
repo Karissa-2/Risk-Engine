@@ -45,7 +45,16 @@ Repeat for each file in routes
         prefix="/whatever"
     )
 
-## Pydantic model/schema
+## Validate outgoing reponse
+    @router.post(
+    "/",
+    response_model=CoffeeOrderResponse,
+    status_code=201
+    )
+
+# Pydantic
+
+## Create pydantic model/schema
 Defines the structure and validation rules for the data received & sent from the API
 
 ### Example
@@ -70,8 +79,6 @@ Call the class and provide the inputs
 
 *Note*:Pydantic does automatic type conversion. You input '2' in a int, it will be coverted to 2. 'two' wouldn't be.
 
-
-# Pydantic
 ### Get Pydantic Schema in your route file
     from schemas.order import CoffeeOrder
 
@@ -96,13 +103,40 @@ to define additional validation constraints.
 | min_length=2 | At least 2 characters| "Al" |
 | max_length=50 | At most 50 characters| "Alex" |
 
-## Validate outgoing reponse
-    @router.post(
-    "/",
-    response_model=CoffeeOrderResponse,
-    status_code=201
-    )
+### model_dump()
+converts a Pydantic object into a Python dictionary.
+accompained by ** automatically unpacks the dictionary into keyword arguments.
+1. Start
+event = EventCreate(
+    duration=0,
+    protocol_type="tcp")
+2. event.model_dump()
+{
+    "duration": 0,
+    "protocol_type": "tcp"}
+3. Alert(**event.model_dump())
+Alert(
+    duration=0,
+    protocol_type="tcp")
+alert = Alert(**event.model_dump())
 
+#### In other words
+
+**JSON** 
+    {"name": "Alex", "major": "CS", "gpa": 3.8}
+-> FastAPI validation
+**Pydantic instance**
+    StudentCreate(name="Alex", major="CS", gpa=3.8)
+-> model_dump()
+**Dictionary**
+    {"name": "Alex", "major": "CS", "gpa": 3.8}
+-> Dictionary unpacking (**)
+**SQLAlchemy ORM instance**
+    Student(name="Alex", major="CS", gpa=3.8)
+
+### Exclude
+    event.model_dump(exclude={"some_field"})
+When your Pydantic model contains a field that shouldn't be stored
 
 ## HTTPS Status Codes
 | Status | Meaning | Example |
