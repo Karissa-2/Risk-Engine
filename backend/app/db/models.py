@@ -1,5 +1,5 @@
 import datetime
-from sqlalchemy import Integer, String
+from sqlalchemy import Integer, String, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 # Base class for declarative models
@@ -12,6 +12,7 @@ class Event(Base):
     __tablename__ = "events"
 
     event_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
+    duration: Mapped[float] = mapped_column()
     protocol_type: Mapped[str] = mapped_column(String(4))
     service: Mapped[str] = mapped_column(String(11))
     flag: Mapped[str] = mapped_column(String(6))
@@ -59,7 +60,7 @@ class Prediction(Base):
     __tablename__ = "prediction"
 
     prediction_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
-    event_id: Mapped[int] = mapped_column(Integer, foreign_key="events.event_id", unique=True, nullable=False)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.event_id"))
     risk_probability: Mapped[float] = mapped_column()
     risk_level: Mapped[str] = mapped_column(String(20))
     created_at: Mapped[datetime.datetime] = mapped_column(default=datetime.datetime.now)
