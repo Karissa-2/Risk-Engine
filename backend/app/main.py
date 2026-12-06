@@ -1,7 +1,5 @@
 from fastapi import FastAPI
-from .api.routes import health, predictions, orders
-from .db.database import engine
-from .db.models import Base, Event, Prediction
+from .api.routes import health, predictions
 
 # Create FastAPI instance
 # Add openapi_url later go to FastAPI defition to see how to add openapi_url
@@ -23,9 +21,3 @@ app.include_router(
     predictions.router,
     prefix="/api/v1"
 )
-
-app.include_router(
-    orders.router,
-    prefix="/api/v1"
-)
-
