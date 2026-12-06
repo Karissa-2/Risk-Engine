@@ -17,6 +17,6 @@ def generate_prediction(network_event, db):
         db.commit()
         db.refresh(prediction)
         return prediction
-    except Exception as e:
+    except Exception:
         db.rollback()
-        raise e
+        raise 

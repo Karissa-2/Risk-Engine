@@ -105,6 +105,7 @@ db.get doesn't need db.scalars() to execute
 
 ## Erorrs
     from fastapi import HTTPException
+    
     raise HTTPException(
     status_code=404,
     detail="Alert not found"

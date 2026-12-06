@@ -138,6 +138,16 @@ alert = Alert(**event.model_dump())
     event.model_dump(exclude={"some_field"})
 When your Pydantic model contains a field that shouldn't be stored
 
+## Swagger 
+Update your HTTP Status Codes
+    @router.post("/predict", 
+    response_model=PredictionResponse, 
+    status_code = status.HTTP_201_CREATED, 
+    responses={status.HTTP_500_INTERNAL_SERVER_ERROR: {"description": "Failed to generate prediction"}})
+- status_code: Defines the default successful HTTP status code.
+- responses: Documents additional possible responses.
+
+
 ## HTTPS Status Codes
 | Status | Meaning | Example |
 |------------|---------|---------|
@@ -147,7 +157,7 @@ When your Pydantic model contains a field that shouldn't be stored
 | 404 | Not Found | Requested order doesn't exist |
 | 422 | Unprocessable Content | Incoming JSON fails schema validation |
 | 500 | Internal Server Error | Unexpected server-side problem |
-|  |  |  |
+[Geeks for Geeks Article](https://www.geeksforgeeks.org/computer-networks/what-are-http-status-codes/)
 
 # SQLAlchemy ORM Models
     from sqlalchemy import String
