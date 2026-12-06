@@ -18,3 +18,7 @@
 
 # Launch API server
     uvicorn backend.app.main:app --reload
+
+Steps to get started 
+1. Run `alembic upgrade head` to make sure tables are up to date 
+2. Run `uvicorn backend.app.main:app --reload` to start the API

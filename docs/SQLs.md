@@ -38,6 +38,13 @@ Student represents a database table.
 __tablename__ specifies the table name.
 mapped_column() defines a database column.
 primary_key=True identifies the primary key.
+
+## Keys 
+### Primary Key
+    mappedColumn(primarykey = True)
+A primary key already enforces uniqueness and prevents null values so you don't need unique=True.
+### Foreign Key
+    mappedColumn(Foreignkey("tableName.column"))
     
 ## Database Operations
     from sqlalchemy.orm import Session

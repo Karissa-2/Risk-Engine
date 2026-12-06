@@ -11,7 +11,7 @@ class Event(Base):
     # Check that it should be integer & not float.
     __tablename__ = "events"
 
-    event_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
+    event_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     duration: Mapped[float] = mapped_column()
     protocol_type: Mapped[str] = mapped_column(String(4))
     service: Mapped[str] = mapped_column(String(11))
@@ -57,9 +57,9 @@ class Event(Base):
 
 # Stores the results calculated by the scoring engine.
 class Prediction(Base):
-    __tablename__ = "prediction"
+    __tablename__ = "predictions"
 
-    prediction_id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True, autoincrement=True)
+    prediction_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     event_id: Mapped[int] = mapped_column(ForeignKey("events.event_id"))
     risk_probability: Mapped[float] = mapped_column()
     risk_level: Mapped[str] = mapped_column(String(20))

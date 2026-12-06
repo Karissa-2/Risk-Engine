@@ -9,9 +9,6 @@ app = FastAPI(title="Risk Scoring Engnine API",
               description="This is a risk scoring engine API", 
               version="1.0.0")
 
-# SQLAlchemy models are created in the database if they don't exist
-Base.metadata.create_all(bind=engine)
-
 # Tells FastAPI that the function right below is in charge of handling requests that go to: the path / using a get operation
 @app.get("/")
 def home():
