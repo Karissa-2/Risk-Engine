@@ -1,0 +1,63 @@
+risk-scoring-engine/
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   │   └── routes/
+│   │   │       ├── health.py
+│   │   │       ├── predictions.py
+│   │   │       ├── outcomes.py
+│   │   │       └── drift.py
+│   │   ├── schemas/
+│   │   │   └── events.py
+│   │   ├── repositiories/
+│   │   │   ├── event_repo.py
+│   │   │   └── prediction_repo.py
+│   │   ├── services/
+│   │   │   ├── scoring_service.py
+│   │   │   ├── uncertainty_service.py
+│   │   │   ├── possibility_service.py
+│   │   │   ├── drift_service.py
+│   │   │   └── decision_service.py
+│   │   ├── ml/
+│   │   │   ├── preprocessing.py
+│   │   │   ├── model_loader.py
+│   │   │   └── calibration.py
+│   │   ├── db/
+│   │   │   ├── database.py
+│   │   │   └── models.py
+│   │   └── core/
+│   │       └── config.py
+│   ├── artifacts/
+│   ├── tests/
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── Dockerfile
+├── data/
+│   ├── raw/
+│   │   └── NSL-KDD_Datasets/
+│   │       ├── index.html
+│   │       ├── KDDTest-21.arff
+│   │       ├── KDDTest-21.txt
+│   │       ├── KDDTest+.arff
+│   │       ├── KDDTest+.txt
+│   │       ├── KDDTest1.jpg
+│   │       ├── KDDTrain+_20Percent.arff
+│   │       ├── KDDTrain+_20Percent.txt
+│   │       ├── KDDTrain+.arff
+│   │       ├── KDDTrain+.txt
+│   │       ├── KDDTrain1.jpg
+│   │       └── README.md
+├── src/
+│   │   ├── data/
+│   │   │   ├── load_data.py
+│   │   │   └── preprocess.py
+│   │   └── models/
+│   │       ├── gradient_boosting.ipynb
+│   │       └── logistic_regression.ipynb
+├── frontend/
+├── docs/
+├── tests/
+├── .gitignore
+├── requirements.txt
+└── README.md
